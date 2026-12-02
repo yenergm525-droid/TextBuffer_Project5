@@ -15,25 +15,44 @@ template <typename T>
 class List {
   //OVERVIEW: a doubly-linked, double-ended list with Iterator interface
 public:
-
+  List(): first(nullptr), last(nullptr),_size(0){}
   //EFFECTS:  returns true if the list is empty
-  bool empty() const;
+  bool empty() const{
+    return first==nullptr;
+  }
 
   //EFFECTS: returns the number of elements in this List
   //HINT:    Traversing a list is really slow. Instead, keep track of the size
   //         with a private member variable. That's how std::list does it.
-  int size() const;
+  int size() const{
+    return _size;
+  }
 
   //REQUIRES: list is not empty
   //EFFECTS: Returns the first element in the list by reference
-  T & front();
+  T & front(){
+    return first->datum;
+  }
 
   //REQUIRES: list is not empty
   //EFFECTS: Returns the last element in the list by reference
-  T & back();
+  T & back(){
+    return last->datum;
+  }
 
   //EFFECTS:  inserts datum into the front of the list
-  void push_front(const T &datum);
+  void push_front(const T &datum){
+    Node *p = new Node;
+    p->datum = datum;
+    p->prev = nullptr;
+    p->next = first;
+    if(empty()){first = last = p;}
+    else{
+    first->prev= p;
+    first = p;
+    }
+    _size++;
+  }
 
   //EFFECTS:  inserts datum into the back of the list
   void push_back(const T &datum);
@@ -71,6 +90,7 @@ private:
 
   Node *first;   // points to first Node in list, or nullptr if list is empty
   Node *last;    // points to last Node in list, or nullptr if list is empty
+  size_t _size;
 
 public:
   ////////////////////////////////////////
@@ -152,10 +172,10 @@ public:
     // NOTE: T must be a class type to use the syntax it->. If T has a
     //       member variable f, then it->f accesses f on the
     //       underlying T element.
-    T* operator->() const {
+/* T* operator->() const {  //uncomment this->>>>>>>>>>>>>>>>>__XXXXX
       return &operator*();
     }
-
+*/
   private:
     const List *list_ptr; //pointer to the List associated with this Iterator
     Node *node_ptr; //current Iterator position is a List node
