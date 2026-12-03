@@ -12,6 +12,15 @@
       "args": [],
       "cwd": "${workspaceFolder}",
       "env": {}
+    },
+    {
+      "type": "lldb",
+      "request": "launch",
+      "name": "Debug",
+      "program": "${workspaceFolder}/List_public_tests.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "env": {}
     }
   ]
 }
